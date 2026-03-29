@@ -131,39 +131,46 @@ npm install
 npm run compile
 ```
 
-### Step 3: 配置 Claude Code MCP
+### Step 3: 配置环境变量
 
-编辑 `~/.claude/settings.json`（如果没有则创建）：
+复制示例配置文件并填入你的 Bot Token：
 
-```json
-{
-  "mcpServers": {
-    "telegram-bridge": {
-      "command": "node",
-      "args": [
-        "/绝对路径/to/telegram-channel-connector/dist/mcpStandalone.js",
-        "你的BotToken"
-      ]
-    }
-  }
-}
-```
-
-**获取绝对路径：**
 ```bash
-pwd /Users/chanterxiao/CCProjects/Origin_Resume_Helper/telegram-channel-connector/dist/mcpStandalone.js
+cp .env.example .env
 ```
 
-**完整配置示例：**
+编辑 `.env` 文件：
+
+```bash
+# Telegram Bot Token
+TELEGRAM_BOT_TOKEN=你的BotToken
+
+# 代理（可选，中国大陆需要）
+HTTPS_PROXY=http://127.0.0.1:7892
+HTTP_PROXY=http://127.0.0.1:7892
+```
+
+### Step 4: 配置 Claude Code MCP
+
+复制示例配置文件：
+
+```bash
+cp .mcp.json.example .mcp.json
+```
+
+编辑 `.mcp.json` 文件，填入你的 Bot Token：
+
 ```json
 {
   "mcpServers": {
     "telegram-bridge": {
       "command": "node",
       "args": [
-        "/Users/chanterxiao/CCProjects/Origin_Resume_Helper/telegram-channel-connector/dist/mcpStandalone.js",
-        "6123456789:AAFxxxxxxxxxxxxxxxxxxxxxx"
-      ]
+        "/绝对路径/to/telegram-channel-connector/dist/mcpStandalone.js"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "你的BotToken"
+      }
     }
   }
 }
