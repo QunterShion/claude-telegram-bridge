@@ -1,0 +1,60 @@
+{
+  "name": "claude-telegram-bridge",
+  "displayName": "Claude Telegram Bridge",
+  "description": "Telegram remote control for Claude Code via MCP",
+  "version": "0.1.0",
+  "publisher": "claude-telegram",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Claude Telegram",
+      "properties": {
+        "claudeTelegram.botToken": {
+          "type": "string",
+          "title": "Bot Token",
+          "description": "从 @BotFather 获取的 Telegram Bot Token"
+        },
+        "claudeTelegram.mcpServerPath": {
+          "type": "string",
+          "title": "MCP Server Path",
+          "description": "MCP Server 可执行文件路径",
+          "default": ""
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "claudeTelegram.sendMessage",
+        "title": "Send Telegram Message"
+      },
+      {
+        "command": "claudeTelegram.restartBot",
+        "title": "Restart Telegram Bot"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "node-telegram-bot-api": "^0.64.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/node-telegram-bot-api": "^0.64.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
